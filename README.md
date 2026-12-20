@@ -32,11 +32,13 @@ Look for a Dolores tool call in the activity log.
 | Sample code | `get_integration_example` |
 | Live check | `preflight_endpoint` (off by default) |
 
-The live server currently offers the four catalogue tools. The other 13 are in the version being released.
+The live server offers all 17 tools. It runs without a language model key, so its answers come from Dolores' own search and ranking. With a Fireworks API key, `scout_chat` also uses Fireworks models to read the request and compare the candidates.
 
 ## How we used Fireworks Nexus
 
-To be completed by the team.
+**In the product:** Bristin connected `scout_chat` to Fireworks models using an API key from our Nexus account. One model call works out what the user is asking for, and a second compares the matching endpoints.
+
+**While building:** Shubham used Nexus with Claude Code to harden the hosting gateway: stricter checks against exposing paid API keys, safer client IP handling, a capped rate limit and better error handling, with automated tests for them.
 
 ## Prior work
 

@@ -1,0 +1,27 @@
+# From the repo root: fly deploy . --config deploy/fly.toml --dockerfile deploy/Dockerfile --ignorefile deploy/Dockerfile.dockerignore
+app = "dolores-mcp" # must be unique on Fly
+primary_region = "sin"
+
+[env]
+PORT = "8787"
+MCP_ACCESS = "open" # or "token", with: fly secrets set MCP_TOKEN=...
+CLIENT_IP_HEADER = "fly-client-ip"
+
+[http_service]
+internal_port = 8787
+force_https = true
+auto_stop_machines = "off"
+auto_start_machines = true
+min_machines_running = 1
+
+[[http_service.checks]]
+grace_period = "60s"
+interval = "30s"
+method = "GET"
+timeout = "5s"
+path = "/health"
+
+[[vm]]
+cpu_kind = "shared"
+cpus = 1
+memory = "1gb"

@@ -1,0 +1,35 @@
+{
+  "name": "dolores-mcp",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "MCP server for Dolores: find agent-payable endpoints by meaning and compare them on published Dolores evidence",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "usage:test": "node --import tsx src/usage-test.ts",
+    "usage:sync": "node --import tsx src/usage-sync.ts --fetch",
+    "usage:audit": "node --import tsx src/usage-sync.ts",
+    "start:usage": "HOST=127.0.0.1 PORT=8788 DOLORES_MCP_BUNDLE_PATH=data/usage-catalog.json DOLORES_MCP_USAGE_PATH=data/usage.json DOLORES_MCP_EMBEDDINGS=local DOLORES_MCP_DEMO_ASSESSMENTS=off DOLORES_MCP_REFRESH_SECONDS=0 node --import tsx src/index.ts",
+    "start:stdio": "tsx src/index.ts --stdio",
+    "check": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "warm": "tsx src/warm.ts",
+    "start:chat": "DOLORES_CHAT=on DOLORES_MCP_MAX_REQUESTS_PER_MINUTE=45 HOST=127.0.0.1 PORT=8789 DOLORES_MCP_BUNDLE_PATH=data/usage-catalog.json DOLORES_MCP_USAGE_PATH=data/usage.json DOLORES_MCP_EMBEDDINGS=local DOLORES_MCP_DEMO_ASSESSMENTS=off DOLORES_MCP_REFRESH_SECONDS=0 node --import tsx src/index.ts",
+    "mpp:sync": "node --import tsx src/mpp-sync.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "4.23.15",
+    "typescript": "^5.9.0"
+  },
+  "optionalDependencies": {
+    "@huggingface/transformers": "4.3.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
